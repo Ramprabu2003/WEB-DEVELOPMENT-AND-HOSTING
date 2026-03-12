@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>government College</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #faf5ff;
+        }
+
+        header {
+            background-color: #6b21a8;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #e9d5ff;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #581c87;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #9333ea;
+        }
+
+        section {
+            background-color: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 5px solid #9333ea;
+        }
+
+        h2 {
+            color: #6b21a8;
+        }
+
+        form input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        footer {
+            background-color: #6b21a8;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Government College</h1>
+    <p>Education for a Brighter Future</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#admission">Admission</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2>About Us</h2>
+    <article>
+        <p>
+            government College was established in 
+            <time datetime="2012">2012</time> with a vision to deliver quality education.
+        </p>
+    </article>
+</section>
+
+<section id="courses">
+    <h2>Courses</h2>
+    <ul>
+        <li>BCA</li>
+        <li>B.Sc</li>
+        <li>B.Com</li>
+        <li>MBA</li>
+    </ul>
+
+    <details>
+        <summary>Our Strengths</summary>
+        <p>Modern labs, skilled faculty, and excellent placements.</p>
+    </details>
+</section>
+
+<section id="admission">
+    <h2>Admission</h2>
+    <form>
+        <input type="text" placeholder="Student Name" required>
+        <input type="email" placeholder="Email" required>
+        <input list="courseList" placeholder="Select Course">
+        <datalist id="courseList">
+            <option value="BCA">
+            <option value="B.Sc">
+            <option value="B.Com">
+            <option value="MBA">
+        </datalist>
+        <input type="submit" value="Apply Now">
+    </form>
+
+    <p>Admission Status</p>
+    <progress value="50" max="100"></progress>
+</section>
+
+<footer id="contact">
+    <p>Email: sunrisecollege@gmail.com</p>
+    <p>&copy; 2026 government College</p>
+</footer>
+
+</body>
+</html>

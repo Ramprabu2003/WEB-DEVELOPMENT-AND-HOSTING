@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Information</title>
+</head>
+<frameset rows="100,*,50" border="2">
+    <!-- Top Frame: Header -->
+    <frame src="header.html" name="header" scrolling="no" noresize>
+
+    <!-- Middle Frame: Navigation (Left) + Content (Right) -->
+    <frameset cols="200,*" border="2">
+        <!-- Left Frame: Navigation -->
+        <frame src="nav.html" name="nav" scrolling="auto">
+
+        <!-- Right Frame: Content -->
+        <frame src="home.html" name="content" scrolling="auto">
+    </frameset>
+
+    <!-- Bottom Frame: Footer -->
+    <frame src="footer.html" name="footer" scrolling="no" noresize>
+</frameset>
+
+<noframes>
+<body>
+    Your browser does not support frames. Please use a modern browser.
+</body>
+</noframes>
+</html>

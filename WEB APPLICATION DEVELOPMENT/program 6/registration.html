@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inter-Collegiate Function — Registration</title>
+  <style>
+    :root {
+      --accent: #2b6cb0;
+      --bg: #f7fafc;
+      --card: #fff
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh
+    }
+
+    .card {
+      background: var(--card);
+      max-width: 760px;
+      width: 100%;
+      padding: 28px;
+      border-radius: 8px;
+      box-shadow: 0 6px 22px rgba(11, 15, 30, 0.08)
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--accent)
+    }
+
+    p.lead {
+      margin: 0 0 18px;
+      color: #334155
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+      color: #0f172a
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    select {
+      padding: 8px 10px;
+      border: 1px solid #e6eef6;
+      border-radius: 6px;
+      background: #fff
+    }
+
+    fieldset {
+      grid-column: 1/-1;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      border-radius: 6px
+    }
+
+    legend {
+      font-weight: 600;
+      padding: 0 6px
+    }
+
+    .actions {
+      grid-column: 1/-1;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer
+    }
+
+    button[type="reset"] {
+      background: #64748b
+    }
+
+    @media (max-width:640px) {
+      form {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Inter-Collegiate Function Registration</h1>
+    <p class="lead">Please fill in your details and select the events you want to participate in.</p>
+
+    <form id="regForm">
+      <label>Full Name
+        <input type="text" name="name" required placeholder="e.g., Priya Sharma">
+      </label>
+
+      <label>College / Institution
+        <input type="text" name="college" required placeholder="e.g., ABC College">
+      </label>
+
+      <label>Department
+        <input type="text" name="department" placeholder="e.g., Computer Science">
+      </label>
+
+      <label>Year / Class
+        <select name="year" required>
+          <option value="">Select year</option>
+          <option>First Year</option>
+          <option>Second Year</option>
+          <option>Third Year</option>
+          <option>Final Year</option>
+        </select>
+      </label>
+
+      <label>Email Address
+        <input type="email" name="email" required placeholder="you@example.com">
+      </label>
+
+      <label>Phone Number
+        <input type="tel" name="phone" pattern="[0-9]{10}" required placeholder="10-digit mobile number">
+      </label>
+
+      <fieldset>
+        <legend>Events (choose one or more)</legend>
+        <label><input type="checkbox" name="events" value="Dance"> Dance</label>
+        <label><input type="checkbox" name="events" value="Singing"> Singing</label>
+        <label><input type="checkbox" name="events" value="Debate"> Debate</label>
+        <label><input type="checkbox" name="events" value="Quiz"> Quiz</label>
+        <label><input type="checkbox" name="events" value="Drama"> Drama</label>
+        <label><input type="checkbox" name="events" value="Sports"> Sports</label>
+      </fieldset>
+
+      <label>Team Name (optional)
+        <input type="text" name="team" placeholder="If registering as a team">
+      </label>
+
+      <label>Team Size (if applicable)
+        <input type="number" name="teamSize" min="1" max="100" placeholder="e.g., 4">
+      </label>
+
+      <div class="actions">
+        <button type="submit">Submit Registration</button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('regForm');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = fd.get('name') || '';
+      const events = fd.getAll('events');
+      if (events.length === 0) {
+        alert('Please select at least one event to participate in.');
+        return;
+      }
+      const phone = fd.get('phone') || '';
+      if (!/^\d{10}$/.test(phone)) {
+        alert('Please enter a valid 10-digit phone number.');
+        return;
+      }
+      // Simple confirmation — replace with server submission as needed
+      alert('Thank you, ' + name + "! Your registration has been received.");
+      form.reset();
+    });
+  </script>
+</body>
+
+</html>
